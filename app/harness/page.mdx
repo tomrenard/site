@@ -34,7 +34,7 @@ I work in Claude Code all day. The setup around it lives in two versioned reposi
 <Stats
   items={[
     { value: 601, label: "commits to the two setup repositories" },
-    { value: 19, label: "skills written for my own work" },
+    { value: 14, label: "skills written or adapted for my own work" },
     { value: 437, label: "lines of tests for five hooks" },
     { value: 165, label: "memory notes" },
   ]}
@@ -76,13 +76,13 @@ A stop hook will not let the session finish while a row still says fail or unres
 
 <Section title="The factory" id="the-factory">
 
-For a whole product, the same rules become a process. I call it the factory, and [Deparly](/deparly) is built with it.
+For a whole product, the same rules become a process. I call it the factory, and since December [Deparly](/deparly) is built with it.
 
 Each stage of the build plan is a task on a GitHub project board, cut into steps. A step is one pull request of about 400 changed lines at most, with two to six done-when checks that a test, a browser check from phone to desktop width, or a production smoke test can prove. "Works well" is not a check.
 
 The pull request carries the proof as a table: requirement, pass or fail, evidence. After the merge, production gets the same checks, and the step closes only when they pass.
 
-Every review finding is filed under a family, and each family is an issue on the board with a hit count. When a family comes back a second time, I stop fixing pull requests and fix the rule: a test, a lint rule, or one line in the agent's instructions, shipped on its own. 29 families are tracked today.
+Every review finding is filed under a family, and each family is an issue on the board with a hit count. When a family comes back, it is queued for a fix to the rule: a test, a lint rule, or one line in the agent's instructions, shipped on its own. 29 families are tracked today, and the first four are fixed.
 
 </Section>
 

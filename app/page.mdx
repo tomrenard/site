@@ -1,6 +1,6 @@
 export const metadata = {
   description:
-    "Senior product engineer in Berlin. Builds products end to end, AI features included. Founder of Deparly.",
+    "Senior product engineer in Berlin. Builds products end to end, AI features included. Built Deparly on his own time.",
   alternates: { canonical: "/" },
 };
 
@@ -36,9 +36,9 @@ I would rather give an honest read that says not yet than a win that does not ho
 
 Outside work I build [Deparly](/deparly), a quote tool for small travel agencies. The agency pastes a client's request and Deparly drafts the quote. The client gets a link and a PDF in the agency's colours, and after the yes, a travel pack on their phone.
 
-I did all of it: the discovery interviews, the product and design, the AI assistant and the checks around it, the company, the name, the prices and the go-to-market plan. It is live at [deparly.com](https://deparly.com), with an independent agency using it every day and a self-serve trial.
+I did all of it: the discovery, the product and design, the AI assistant and the checks around it, and the business side, from the name to the prices and the go-to-market plan. It is live at [deparly.com](https://deparly.com), with an independent agency using it for its quotes and a self-serve trial.
 
-[How I built it](/deparly), from the first interview to the AI checks.
+[How I built it](/deparly), from discovery to the AI checks.
 
 </Section>
 
@@ -58,7 +58,7 @@ The longer version, with where each position came from, is on [craft](/craft). I
 
 I use coding agents all day. They make the first draft cheap, which moves the hard part to deciding what should ship, so that is where I spend the time: state boundaries, edge cases, and whether the thing actually does what the ticket asked for.
 
-On Deparly that became a process I call the factory. Every step is one pull request with its done-when checks proved in a table. A reviewer with a fresh context reads each diff, and a review finding that comes back twice becomes a test or a lint rule instead of another fix. That is how one person merged close to 300 pull requests in three months and still trusts what is live.
+On Deparly that grew into a process I call the factory, which has run the build since December. Every step is one pull request with its done-when checks proved in a table, and a reviewer with a fresh context reads each diff. Review findings are filed by family, so a mistake that keeps coming back is queued for a fix to the rule (a test, a lint rule or one line of instructions) instead of another fix to the code.
 
 Inside the products the split is the same. Code does the facts, the model does judgement, and a model gets measured before it gets trusted. The full setup, the factory included, is on [harness](/harness).
 
