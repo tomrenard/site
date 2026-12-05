@@ -172,7 +172,7 @@ ${roles
   )
   .join("\n")}
 
-<h2>Selected side projects</h2>
+<h2>Side project</h2>
 ${projects
   .map(
     (p) =>

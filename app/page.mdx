@@ -1,14 +1,15 @@
 export const metadata = {
   description:
-    "Senior product engineer in Berlin. Frontend deep, ships across the stack, owns the outcome after the ship.",
+    "Senior product engineer in Berlin. Builds products end to end, AI features included. Founder of Deparly.",
   alternates: { canonical: "/" },
 };
 
 # Tom Renard, Senior Product Engineer
 
 <Lead>
-  I build the customer facing parts of products, and I own what happens after
-  they ship.
+  I build products end to end and own what happens after they ship. At work
+  that is Aroundhome. On my own time it is Deparly, a quote tool for travel
+  agencies that I built, launched and run alone, AI assistant included.
 </Lead>
 
 <Section>
@@ -31,6 +32,16 @@ I would rather give an honest read that says not yet than a win that does not ho
 
 </Section>
 
+<Section title="Deparly">
+
+Outside work I build [Deparly](/deparly), a quote tool for small travel agencies. The agency pastes a client's request and Deparly drafts the quote. The client gets a link and a PDF in the agency's colours, and after the yes, a travel pack on their phone.
+
+I did all of it: the discovery interviews, the product and design, the AI assistant and the checks around it, the company, the name, the prices and the go-to-market plan. It is live at [deparly.com](https://deparly.com), with an independent agency using it every day and a self-serve trial.
+
+[How I built it](/deparly), from the first interview to the AI checks.
+
+</Section>
+
 <Section title="What I am good at">
 
 Frontend is where I am deepest, and the decisions I care about are the ones with system-wide consequences: what runs in the browser at all, where the client and server line sits, how a design system actually gets adopted rather than just designed, and how you turn a risky change on without paging anyone.
@@ -47,7 +58,9 @@ The longer version, with where each position came from, is on [craft](/craft). I
 
 I use coding agents all day. They make the first draft cheap, which moves the hard part to deciding what should ship, so that is where I spend the time: state boundaries, edge cases, and whether the thing actually does what the ticket asked for.
 
-My side projects make that explicit. Deterministic scripts do the arithmetic, the model only does judgement, and in one of them the build refuses to publish if a claim is not sourced. Guardrails first, then let the agent run. The full setup, hooks and reviews included, is on [harness](/harness).
+On Deparly that became a process I call the factory. Every step is one pull request with its done-when checks proved in a table. A reviewer with a fresh context reads each diff, and a review finding that comes back twice becomes a test or a lint rule instead of another fix. That is how one person merged close to 300 pull requests in three months and still trusts what is live.
+
+Inside the products the split is the same. Code does the facts, the model does judgement, and a model gets measured before it gets trusted. The full setup, the factory included, is on [harness](/harness).
 
 </Section>
 
@@ -57,13 +70,16 @@ My side projects make that explicit. Deterministic scripts do the arithmetic, th
   <StackItem>
     **Frontend:** React, TypeScript, Next.js (App Router, RSC), Astro, Tailwind
   </StackItem>
-  <StackItem>**Backend:** Go, Ruby, GraphQL, Postgres</StackItem>
+  <StackItem>**Backend:** Go, Ruby, GraphQL, Postgres, Drizzle, Stripe</StackItem>
   <StackItem>
     **Infra and tooling:** Terraform, CloudFront, Docker, GitHub Actions,
     Datadog
   </StackItem>
   <StackItem>**Testing:** Playwright, Vitest, WCAG 2.2</StackItem>
-  <StackItem>**AI tooling:** Claude Code, Cursor</StackItem>
+  <StackItem>
+    **AI:** Vercel AI SDK and AI Gateway, Mistral, model tests before
+    launch, Claude Code
+  </StackItem>
 </StackList>
 
 </Section>

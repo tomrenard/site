@@ -3,10 +3,12 @@ import { CountUp } from "@/components/motion";
 
 // A page row: full-width rule, label in the left third, body in the right two thirds.
 export function Section({
+  id,
   title,
   aside,
   children,
 }: {
+  id?: string;
   title?: string;
   aside?: ReactNode;
   children: ReactNode;
@@ -22,7 +24,7 @@ export function Section({
   ) : null;
 
   return (
-    <section className="section grid-page">
+    <section id={id} className="section grid-page scroll-mt-24">
       {label}
       <div className="section-body col-span-4 max-w-[40rem] lg:col-span-7 lg:col-start-5">
         {children}
