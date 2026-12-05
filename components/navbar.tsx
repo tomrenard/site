@@ -8,6 +8,7 @@ import { Scramble } from "@/components/motion";
 const links = [
   { href: "/", label: "About" },
   { href: "/work", label: "Work" },
+  { href: "/deparly", label: "Deparly" },
   { href: "/craft", label: "Craft" },
   { href: "/projects", label: "Projects" },
   { href: "/harness", label: "Harness" },
@@ -50,7 +51,7 @@ export default function Navbar() {
           <Scramble>Tom Renard</Scramble>
         </Link>
         <nav className="header-item col-span-4 row-start-2 lg:row-start-auto">
-          <ul className="flex gap-4">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {links.map((l) => (
               <Item key={l.href} {...l} />
             ))}

@@ -38,7 +38,7 @@ export const profile = {
 };
 
 export const summary =
-  "Senior product engineer with 6+ years building customer facing web products, mostly React and TypeScript. I own features end to end: shaping the requirement with product and design, building across the stack, then owning the rollout and the read on the result. Deepest in frontend, comfortable in the Go and Ruby services behind it and the infrastructure in front.";
+  "Senior product engineer with 6+ years building customer facing web products, mostly React and TypeScript. I own features end to end: shaping the requirement with product and design, building across the stack, then owning the rollout and the read on the result. Deepest in frontend, comfortable in the Go and Ruby services behind it. On my own time I built and run Deparly, a SaaS with an AI assistant.";
 
 export const skills: SkillGroup[] = [
   { name: "Languages", items: ["TypeScript", "JavaScript", "Go", "Ruby", "SQL"] },
@@ -185,14 +185,9 @@ export const roles: Role[] = [
  */
 export const projects = [
   {
-    name: "Repères 2027",
-    tech: "Astro, TypeScript",
-    text: "Voting advice app for the French presidential election. Every candidate position carries a dated source and the build fails without one.",
-  },
-  {
-    name: "Wattson and Sparfuchs",
-    tech: "Python, Claude Code",
-    text: "Personal endurance coach and tax advisor: deterministic scripts do every calculation, the model only does judgement.",
+    name: "Deparly",
+    tech: "Next.js, Postgres, Vercel AI SDK, Stripe",
+    text: "Quote tool for small travel agencies (deparly.com), built, launched and run alone since Sep 2026. Its AI assistant drafts the quote from a client's email, was measured before launch and marks every guess.",
   },
 ];
 

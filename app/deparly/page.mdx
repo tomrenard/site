@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Deparly",
+  description:
+    "A quote tool for small travel agencies that I built, launched and run alone: discovery, product, the AI assistant and its checks, and the business.",
+  alternates: { canonical: "/deparly" },
+  openGraph: {
+    title: "Deparly - Tom Renard",
+    description:
+      "A quote tool for small travel agencies that I built, launched and run alone: discovery, product, the AI assistant and its checks, and the business.",
+    url: "/deparly",
+    type: "website",
+    siteName: "Tom Renard",
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Deparly - Tom Renard",
+    description:
+      "A quote tool for small travel agencies that I built, launched and run alone: discovery, product, the AI assistant and its checks, and the business.",
+  },
+};
+
+# Deparly
+
+<Lead>
+  A quote tool for small travel agencies. I built it, launched it and run it
+  alone, on my own time, since September 2026.
+</Lead>
+
+<Section>
+
+It is live at [deparly.com](https://deparly.com), with an independent agency using it for its quotes and a self-serve trial. You can open [a sample quote](https://deparly.com/d/sample-quote) and [the travel pack](https://deparly.com/d/sample) it turns into. The code is private. I am happy to walk through it.
+
+<Stats
+  items={[
+    { value: 294, label: "pull requests merged since September" },
+    { value: 283, label: "test files" },
+    { value: 10, label: "hours a tailor-made quote took by hand" },
+    { value: 29, label: "review finding families tracked as issues" },
+  ]}
+/>
+
+</Section>
+
+<Section title="The problem">
+
+A small agency builds every trip by hand. The agency I built it with wrote its quotes in Word, with a spreadsheet on the side for the margin. A tailor-made quote took about ten hours, and a change from the client often meant starting again.
+
+</Section>
+
+<Section title="What it does">
+
+The agency pastes the client's email or its call notes. Deparly drafts the quote: the stops and nights, a hotel for each stop with its photos, and the texts. The agency changes it in plain words ("one more night in Palermo"), checks the margin, and sends a link and a PDF in the agency's own colours.
+
+When the client says yes, the quote becomes a travel pack the client keeps on their phone for the whole trip, offline included.
+
+</Section>
+
+<Section title="What I did">
+
+All of it, which is the point of doing it alone.
+
+- **Discovery before code.** A first phase with no code: a 48 question questionnaire and three real quotes taken apart block by block. The rule was to build only if the agency made at least six tailor-made quotes a month. It made 10 to 15.
+- **Product and design.** Three document layouts that follow the shape of the trip, an editor with a live preview, the travel pack, French and English, any currency.
+- **The business.** I registered as a sole trader, searched the trademark registers before choosing the name, wrote the terms, set the prices, set up Stripe billing, and wrote the go-to-market plan and a sales deck.
+- **Running it.** Error tracking, uptime checks, a nightly database backup, and every support message answered by me.
+
+</Section>
+
+<Section title="AI a professional can trust">
+
+The agency sends what the assistant writes to paying clients, under its own name. So the assistant has to be right, or say that it is not sure.
+
+- **Measured before it shipped.** A script ran 15 written requests through two models, five times each, and scored every field: right, flagged as a guess, or invented. The larger model read 97% of 560 fields right, the smaller one 93%. A scored run like it comes back before each big change to the assistant.
+- **Code where code can be right.** Dates, the total nights and driving times are computed by code. The model proposes the stops and how to split the nights, and code makes them add up. A drive over about 350 km or across water becomes "flight, train or boat to plan".
+- **No text from a name alone.** Early on, a hotel with no website got a description that put it in the wrong region. Now a hotel text comes only from the hotel's own page, and a text that names a place the facts do not contain is flagged or dropped.
+- **Guesses stay visible.** Every guess is marked "assumed" in a list to confirm. A check runs before sending: nights against dates, a car against the stay, a flight with no transfer.
+- **Private by default.** Client contact details are taken out of a supplier email before it goes to a model, and the model calls run with zero data retention.
+- **Cheap by design.** In the test, a full draft took under a minute and cost less than one cent. A monthly budget and a fair-use ceiling cap the rest.
+
+</Section>
+
+<Section title="How it is built">
+
+With coding agents. Since December the build runs through a process I call the factory. Each stage of the plan is a task on a project board, cut into steps. Each step is one pull request with its done-when checks proved in a table, read by a reviewer with a fresh context, and checked again in production after the merge. A review finding that keeps coming back is queued for a fix to the rule, not only to the code.
+
+The details are on [harness](/harness#the-factory).
+
+</Section>
+
+<Section title="Stack">
+
+<TechTags>Next.js 16 • TypeScript • Postgres (Neon) • Drizzle • Better Auth • Vercel AI SDK and AI Gateway • Mistral • Stripe • headless Chromium for the PDF • Playwright • Vitest</TechTags>
+
+It runs on the domains, one Vercel seat and a few euros of model calls a month. Everything else is on a free tier. The two choices that would have broken that, a paid font licence and a hosted map service, were designed out instead of paid for.
+
+<ButtonGroup>
+  <Button href="https://deparly.com">deparly.com</Button>
+  <Button href="/projects" variant="secondary">
+    Other projects
+  </Button>
+</ButtonGroup>
+
+</Section>

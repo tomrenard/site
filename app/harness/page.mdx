@@ -29,14 +29,14 @@ export const metadata = {
 
 <Section>
 
-I work in Claude Code all day. The setup around it lives in one versioned repository: global rules, hooks, skills, subagents and memory. It started as a few lines of instructions and became the most useful code I maintain.
+I work in Claude Code all day. The setup around it lives in two versioned repositories, one for work and one for my own projects: global rules, hooks, skills, subagents and memory. It started as a few lines of instructions and became the most useful code I maintain.
 
 <Stats
   items={[
-    { value: 255, label: "commits to the setup repository" },
-    { value: 14, label: "skills written for my own work" },
-    { value: 215, label: "lines of tests for three hooks" },
-    { value: 104, label: "memory notes, each with its reason" },
+    { value: 601, label: "commits to the two setup repositories" },
+    { value: 14, label: "skills written or adapted for my own work" },
+    { value: 437, label: "lines of tests for five hooks" },
+    { value: 165, label: "memory notes" },
   ]}
 />
 
@@ -74,6 +74,18 @@ A stop hook will not let the session finish while a row still says fail or unres
 
 </Section>
 
+<Section title="The factory" id="the-factory">
+
+For a whole product, the same rules become a process. I call it the factory, and since December [Deparly](/deparly) is built with it.
+
+Each stage of the build plan is a task on a GitHub project board, cut into steps. A step is one pull request of about 400 changed lines at most, with two to six done-when checks that a test, a browser check from phone to desktop width, or a production smoke test can prove. "Works well" is not a check.
+
+The pull request carries the proof as a table: requirement, pass or fail, evidence. After the merge, production gets the same checks, and the step closes only when they pass.
+
+Every review finding is filed under a family, and each family is an issue on the board with a hit count. When a family comes back, it is queued for a fix to the rule: a test, a lint rule, or one line in the agent's instructions, shipped on its own. 29 families are tracked today, and the first four are fixed.
+
+</Section>
+
 <Section title="Memory with reasons">
 
 When I correct the agent, the correction becomes a memory note with why it matters and how to apply it. Memory that only says what to do gets applied in the wrong place. Memory that says why gets applied to the next case nobody wrote down.
@@ -82,7 +94,7 @@ When I correct the agent, the correction becomes a memory note with why it matte
 
 <Section title="Skills">
 
-Skills are packaged procedures the agent loads when a task matches. Mine cover the platform map at work, logs and dead letter queues, end to end test debugging, writing reviews, and a morning check-in that reads my meetings, chat and planning board, then proposes updates and writes nothing without a yes. The design rules behind this site are one too.
+Skills are packaged procedures the agent loads when a task matches. Mine cover the platform map at work, logs and dead letter queues, end to end test debugging, writing reviews, and a morning check-in that reads my meetings, chat and planning board, then proposes updates and writes nothing without a yes. The pre-push review and the factory are skills too, and so are the design rules behind this site.
 
 </Section>
 

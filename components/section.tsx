@@ -3,10 +3,12 @@ import { CountUp } from "@/components/motion";
 
 // A page row: full-width rule, label in the left third, body in the right two thirds.
 export function Section({
+  id,
   title,
   aside,
   children,
 }: {
+  id?: string;
   title?: string;
   aside?: ReactNode;
   children: ReactNode;
@@ -22,7 +24,7 @@ export function Section({
   ) : null;
 
   return (
-    <section className="section grid-page">
+    <section id={id} className="section grid-page scroll-mt-24">
       {label}
       <div className="section-body col-span-4 max-w-[40rem] lg:col-span-7 lg:col-start-5">
         {children}
@@ -63,9 +65,9 @@ export function Stats({
       {items.map((s) => (
         <div
           key={s.label}
-          className="flex flex-col-reverse border-t border-faint pt-4"
+          className="flex flex-col-reverse justify-end border-t border-faint pt-4"
         >
-          <dt className="mt-3 text-sm leading-5 text-mute">{s.label}</dt>
+          <dt className="mt-3 text-sm leading-5 text-balance text-mute">{s.label}</dt>
           <dd className="text-6xl leading-none font-medium tracking-[-0.04em] tabular-nums lg:text-7xl">
             <CountUp value={s.value} />
           </dd>
