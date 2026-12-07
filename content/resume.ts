@@ -84,11 +84,11 @@ export const roles: Role[] = [
     bullets: [
       {
         label: "Product bets",
-        text: "own product bets end to end: A/B experiments, a kitchen launch across React, Go and Ruby services, and a conversion investigation that traced most of the gap to measurement.",
+        text: "own product bets end to end: A/B experiments, a kitchen launch across React, Go and Ruby services, and an investigation into lower conversion that found and fixed the main cause.",
       },
       {
         label: "Cross-domain login",
-        text: "OAuth with PKCE and single sign-out across the vertical sites. Wrote the design, acted on a security review, launched with every check green.",
+        text: "OAuth with PKCE and single sign-out across the company's brand sites. Wrote the design, acted on a security review, launched with every check green.",
       },
       {
         label: "Performance",
@@ -96,7 +96,7 @@ export const roles: Role[] = [
       },
       {
         label: "Beyond my team",
-        text: "rebuilt shared components on Tailwind v4 and Base UI, and built the MCP server under the company's Claude Code plugin.",
+        text: "rebuilt shared components on Tailwind v4 and Base UI, and built the MCP server behind one of the company's Claude Code plugins.",
       },
     ],
   },
@@ -111,11 +111,11 @@ export const roles: Role[] = [
     bullets: [
       {
         label: "Feature adoption",
-        text: "launched and A/B tested Sign-up Sheets, which drove a 25% increase in active product usage.",
+        text: "launched the Sign-up Sheets product, which drove a 25% increase in active product usage.",
       },
       {
         label: "Growth experiments",
-        text: "ran A/B tests end to end, hypothesis to read, on sign-up, upgrade and the participation flow, which lifted completed polls by 5%.",
+        text: "ran A/B tests from hypothesis to result on sign-up, upgrade and the participation flow, which lifted completed polls by 5%.",
       },
       {
         label: "Next.js migration",
