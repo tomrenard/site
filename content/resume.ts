@@ -83,21 +83,20 @@ export const roles: Role[] = [
     tech: ["React", "TypeScript", "Astro", "Go", "Ruby", "Terraform"],
     bullets: [
       {
-        label: "Experiments",
-        text: "owned five workstreams end to end in my first six months, three of them A/B experiments: build, release, monitoring and the read with product and data.",
+        label: "Product bets",
+        text: "own product bets end to end: A/B experiments, a kitchen launch across React, Go and Ruby services, and a conversion investigation that traced most of the gap to measurement.",
       },
       {
-        label: "Feature ownership",
-        text: "own customer facing features end to end, from shaping the requirement with product and design through to the rollout and the read on the result.",
-        onResume: false,
+        label: "Cross-domain login",
+        text: "OAuth with PKCE and single sign-out across the vertical sites. Wrote the design, acted on a security review, launched with every check green.",
       },
       {
-        label: "Design to code",
-        text: "co-lead the design to code rollout across teams: design tokens, a Tailwind v4 config and the shared component library out to its consumer apps, sequenced through a tracker I maintain.",
+        label: "Performance",
+        text: "cut p90 wait at a key funnel step by 17% in a 50/50 test, fully rolled out within three weeks.",
       },
       {
-        label: "Backend",
-        text: "built features in the Go and Ruby services: request creation and phone verification for a new kitchen line, follow-up emails, a way back in for unconfirmed users.",
+        label: "Beyond my team",
+        text: "rebuilt shared components on Tailwind v4 and Base UI, and built the MCP server under the company's Claude Code plugin.",
       },
     ],
   },
@@ -112,23 +111,19 @@ export const roles: Role[] = [
     bullets: [
       {
         label: "Feature adoption",
-        text: "launched the Sign-up Sheets product, which drove a 25% increase in active product usage.",
+        text: "launched and A/B tested Sign-up Sheets, which drove a 25% increase in active product usage.",
       },
       {
-        label: "Core flow",
-        text: "reworked the participation flow, which lifted completed polls by 5% across millions of monthly users.",
+        label: "Growth experiments",
+        text: "ran A/B tests end to end, hypothesis to read, on sign-up, upgrade and the participation flow, which lifted completed polls by 5%.",
       },
       {
         label: "Next.js migration",
         text: "led the move of three production applications to the App Router, improving reliability and developer velocity.",
       },
       {
-        label: "Testing stack",
-        text: "migrated to Vitest and Playwright, cutting CI pipeline duration by 40%.",
-      },
-      {
-        label: "Mentoring and hiring",
-        text: "mentored engineers and ran technical interviews.",
+        label: "Team",
+        text: "mentored engineers, ran technical interviews, and cut CI time by 40% with Vitest and Playwright.",
       },
       {
         label: "Accessibility",
