@@ -2,7 +2,7 @@ import { ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = "Tom Renard, Senior Product Engineer";
+export const alt = "Tom Renard, Senior Fullstack Product Engineer";
 
 export default function Image() {
   return ogImage({

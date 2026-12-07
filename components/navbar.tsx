@@ -58,7 +58,7 @@ export default function Navbar() {
           </ul>
         </nav>
         <p className="header-item hidden text-mute lg:col-span-3 lg:block">
-          Senior Product Engineer [Berlin]
+          Fullstack Product Engineer [Berlin]
         </p>
         <p className="header-item col-span-2 col-start-3 text-right text-mute lg:col-span-1 lg:col-start-auto">
           ©{new Date().getFullYear()}

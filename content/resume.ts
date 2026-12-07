@@ -38,7 +38,7 @@ export const profile = {
 };
 
 export const summary =
-  "Senior fullstack product engineer with 6+ years building customer facing web products in TypeScript. I own features end to end, from the requirement with product and design to React, the Node, Go and Ruby services behind it, and the read on the result. On my own time I built and run Deparly, an AI SaaS for travel agencies.";
+  "Senior fullstack product engineer with 6+ years building customer facing web products in TypeScript. I own features end to end, from the requirement with product and design to React, the Go and Ruby services behind it, and the read on the result. On my own time I built and run Deparly, an AI SaaS for travel agencies.";
 
 export const skills: SkillGroup[] = [
   {
@@ -80,7 +80,7 @@ export const roles: Role[] = [
     end: "now",
     blurb:
       "Two-sided marketplace for home improvement: homeowners describe a project, Aroundhome matches them with vetted local trade companies, and the partner pays for the introduction. Thousands of requests a week.",
-    tech: ["React", "TypeScript", "Node.js", "Astro", "Go", "Ruby", "Terraform"],
+    tech: ["React", "TypeScript", "Astro", "Go", "Ruby", "GraphQL", "Terraform"],
     bullets: [
       {
         label: "Contact flow",
@@ -97,7 +97,7 @@ export const roles: Role[] = [
       },
       {
         label: "Backend",
-        text: "build and change APIs in the Node, Go and Ruby services behind the features I own, using coding agents to move quickly in code I did not write.",
+        text: "build and change APIs in the Go and Ruby services behind the features I own, using coding agents to move quickly in code I did not write.",
       },
     ],
   },
