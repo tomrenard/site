@@ -122,8 +122,8 @@ export const roles: Role[] = [
         text: "led the move of three production applications to the App Router, improving reliability and developer velocity.",
       },
       {
-        label: "Team",
-        text: "mentored engineers, ran technical interviews, and cut CI time by 40% with Vitest and Playwright.",
+        label: "Hiring and testing",
+        text: "ran technical interviews, and cut CI time by 40% by moving tests to Vitest and Playwright.",
       },
       {
         label: "Accessibility",
