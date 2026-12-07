@@ -5,5 +5,5 @@ export const contentType = "image/png";
 export const alt = "Work - Tom Renard";
 
 export default function Image() {
-  return ogImage({ title: "Work", line: "Six years of product and frontend engineering in Berlin.", page: "Work" });
+  return ogImage({ title: "Work", line: "Six years of product engineering in Berlin.", page: "Work" });
 }

@@ -21,20 +21,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: "%s - Tom Renard",
-    default: "Tom Renard, Senior Product Engineer",
+    default: "Tom Renard, Senior Fullstack Product Engineer",
   },
   description: DESCRIPTION,
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Tom Renard",
-    title: "Tom Renard, Senior Product Engineer",
+    title: "Tom Renard, Senior Fullstack Product Engineer",
     description: DESCRIPTION,
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tom Renard, Senior Product Engineer",
+    title: "Tom Renard, Senior Fullstack Product Engineer",
     description: DESCRIPTION,
   },
 };
@@ -43,7 +43,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Tom Renard",
-  jobTitle: "Senior Product Engineer",
+  jobTitle: "Senior Fullstack Product Engineer",
   url: SITE_URL,
   email: "renard.tom35@gmail.com",
   address: {

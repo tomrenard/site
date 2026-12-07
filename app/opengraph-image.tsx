@@ -2,12 +2,12 @@ import { ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = "Tom Renard, Senior Product Engineer";
+export const alt = "Tom Renard, Senior Fullstack Product Engineer";
 
 export default function Image() {
   return ogImage({
     title: "Tom Renard",
-    line: "Senior Product Engineer in Berlin. Builds products end to end. Built Deparly on his own time.",
+    line: "Senior Fullstack Product Engineer in Berlin. Builds products end to end, AI included. Built and runs Deparly.",
     page: "About",
   });
 }

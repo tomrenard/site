@@ -29,7 +29,7 @@ export const metadata = {
 
 <Section>
 
-Deparly comes first: it is live, it is a business, and it is the biggest thing I have built. The four after it are private, either because they hold my own health and money data or because they are not finished. Happy to walk through any of them. The ones further down are public and linked.
+Deparly comes first: it is live, it is a business, and it is the biggest thing I have built. EuroLens is public and linked. Repères 2027 and llm-vps are private for now, and I am happy to walk through either.
 
 </Section>
 
@@ -47,13 +47,15 @@ The AI marks every guess and never writes about a hotel from its name alone. Liv
 
 ---
 
-### pulse
+### EuroLens
 
-<TechTags>Next.js • TypeScript • Postgres (Neon) • intervals.icu • COROS MCP</TechTags>
+<TechTags>Next.js • TypeScript • Supabase • public EU data only</TechTags>
 
-A training, sleep and recovery app for one athlete, me, installed on my phone. It brings together what lived in four places: Garmin Connect, COROS, Strava and intervals.icu.
+Track what the European Parliament is voting on, in plain English, and see how your own MEPs voted. Roll-call results for all 720 members, filterable by country and political group.
 
-Readiness is a traffic light, not a 0 to 100 score. It compares the last seven nights of HRV with my own 60-day normal, after published methods, and resting heart rate, sleep and form can only flag, never decide. Every model names its method and its limits in the source file. Each forecast was back-tested against "no change" before it was shown, and it comes as a range sized from its past errors.
+It started with a language model writing the explanations. I took it out. Explanations are now composed from the official record through a fixed glossary, which means they are instant, reproducible, and cannot invent a fact that is not in the data. On a tool whose whole claim is being non partisan, a model that occasionally makes something up is not a feature. No API keys, no per request cost.
+
+[EuroLens on GitHub](https://github.com/tomrenard/eurolens) · [Live site](https://eurolens.vercel.app)
 
 ---
 
@@ -67,16 +69,6 @@ Each rule answers a failure of Elyze, the app that did this in 2022. It broke ti
 
 ---
 
-### Wattson and Sparfuchs
-
-<TechTags>Python • Claude Code skills</TechTags>
-
-Two personal advisors built the same way. Wattson is an endurance coach that reads my training data from intervals.icu. Sparfuchs handles tax and money as a French citizen living in Germany.
-
-The architecture is the point. Scripts do the calculations and hand back JSON; the model reads it and gives an opinion. In Sparfuchs every legal constant sits in one file with its source and the date it was checked, and the setup script complains when that date gets old. It is my working answer to where a language model is allowed to be trusted, and the honest limit is that the split is a convention I hold myself to, not something the code enforces.
-
----
-
 ### llm-vps
 
 <TechTags>Terraform • Docker Compose • llama.cpp • Caddy</TechTags>
@@ -84,64 +76,6 @@ The architecture is the point. Scripts do the calculations and hand back JSON; t
 A self hosted, OpenAI compatible LLM endpoint on a rented box, defined as code. Point any OpenAI SDK at it and it works.
 
 The README opens with a cost table, and further down it concedes the thing a README like this usually leaves out: for small, bursty workloads a hosted API running the same open weight models is cheaper and much faster. Self hosting wins on fixed cost, data locality and no rate limits. Pick it for those reasons, not price.
-
-</Section>
-
-<Section title="Also">
-
-### merk
-
-<TechTags>Next.js • Postgres (Neon) • Drizzle • Better Auth • FSRS</TechTags>
-
-A language course and flashcard app I use to learn German (A1 to B2) and Moroccan Darija, installable on a phone. Lessons, part exams, Goethe-style level exams and a placement test, with around 4,600 German words scheduled by FSRS.
-
-The AI teacher gives feedback on writing and spoken answers, but it is fenced in: daily limits per person, a cache, a monthly budget on the gateway, and a fallback to marking yourself when it is off. Every lesson sentence is recorded once and served as static files, so audio costs nothing per play.
-
-[merk on GitHub](https://github.com/tomrenard/merk)
-
----
-
-### vo2
-
-<TechTags>Next.js • Postgres (Neon) • FSRS • Crossref</TechTags>
-
-Endurance sports science (running, cycling, triathlon) at master's depth, learned one multiple-choice question at a time. Early: the format and the first module are being built.
-
-There is no AI in the app, and every key claim has to carry a source and an evidence grade. A check fails if a cited DOI does not exist in Crossref or a claim has no source. You also say how sure you are when you answer, and confident wrong answers come back first.
-
-[vo2 on GitHub](https://github.com/tomrenard/vo2)
-
----
-
-### EuroLens
-
-<TechTags>Next.js • TypeScript • Supabase • public EU data only</TechTags>
-
-Track what the European Parliament is voting on, in plain English, and see how your own MEPs voted. Roll-call results for all 720 members, filterable by country and political group.
-
-It started with a language model writing the explanations. I took it out. Explanations are now composed from the official record through a fixed glossary, which means they are instant, reproducible, and cannot invent a fact that is not in the data. On a tool whose whole claim is being non partisan, a model that occasionally makes something up is not a feature. No API keys, no per request cost.
-
-[EuroLens on GitHub](https://github.com/tomrenard/eurolens) · [Live site](https://eurolens.vercel.app)
-
----
-
-### HBO Max x SensCritique
-
-<TechTags>Chrome extension • JavaScript</TechTags>
-
-Puts SensCritique ratings on HBO Max tiles, because I kept opening a second tab to decide what to watch.
-
-[The extension on GitHub](https://github.com/tomrenard/hbomax-senscritique)
-
----
-
-### Voyages
-
-<TechTags>Next.js • TypeScript • Tailwind • shadcn/ui</TechTags>
-
-A travel agency site with a quote request flow and seasonal SEO content.
-
-[Voyages on GitHub](https://github.com/tomrenard/voyages)
 
 <ButtonGroup>
   <Button href="https://github.com/tomrenard">All my repositories</Button>

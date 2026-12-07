@@ -5,5 +5,5 @@ export const contentType = "image/png";
 export const alt = "Craft - Tom Renard";
 
 export default function Image() {
-  return ogImage({ title: "Craft", line: "How I think about frontend: what ships to the browser, and why.", page: "Craft" });
+  return ogImage({ title: "Craft", line: "How I think about building web products, from the browser to the model.", page: "Craft" });
 }
