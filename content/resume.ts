@@ -29,7 +29,7 @@ export interface SkillGroup {
 
 export const profile = {
   name: "Tom Renard",
-  title: "Senior Product Engineer",
+  title: "Senior Fullstack Product Engineer",
   email: "renard.tom35@gmail.com",
   site: "tomrenard.site",
   github: "github.com/tomrenard",
@@ -38,10 +38,13 @@ export const profile = {
 };
 
 export const summary =
-  "Senior product engineer with 6+ years building customer facing web products, mostly React and TypeScript. I own features end to end: shaping the requirement with product and design, building across the stack, then owning the rollout and the read on the result. Deepest in frontend, comfortable in the Go and Ruby services behind it. On my own time I built and run Deparly, a SaaS with an AI assistant.";
+  "Senior fullstack product engineer with 6+ years building customer facing web products in TypeScript. I own features end to end, from the requirement with product and design to React, the Node, Go and Ruby services behind it, and the read on the result. On my own time I built and run Deparly, an AI SaaS for travel agencies.";
 
 export const skills: SkillGroup[] = [
-  { name: "Languages", items: ["TypeScript", "JavaScript", "Go", "Ruby", "SQL"] },
+  {
+    name: "Backend",
+    items: ["TypeScript", "Node.js", "Go", "Ruby", "SQL", "Postgres", "Drizzle", "GraphQL", "Stripe"],
+  },
   {
     name: "Frontend",
     items: [
@@ -53,10 +56,9 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    name: "Platform",
+    name: "Platform and AI",
     items: [
-      "GraphQL",
-      "Postgres",
+      "Vercel AI SDK",
       "Terraform",
       "CloudFront",
       "Docker",
@@ -78,7 +80,7 @@ export const roles: Role[] = [
     end: "now",
     blurb:
       "Two-sided marketplace for home improvement: homeowners describe a project, Aroundhome matches them with vetted local trade companies, and the partner pays for the introduction. Thousands of requests a week.",
-    tech: ["React", "TypeScript", "Astro", "Go", "Ruby", "Terraform"],
+    tech: ["React", "TypeScript", "Node.js", "Astro", "Go", "Ruby", "Terraform"],
     bullets: [
       {
         label: "Contact flow",
@@ -87,15 +89,15 @@ export const roles: Role[] = [
       {
         label: "Feature ownership",
         text: "own customer facing features end to end, from shaping the requirement with product and design through to the rollout and the read on the result.",
+        onResume: false,
       },
       {
         label: "Design to code",
-        text: "co-own the design to code rollout: design tokens, a Tailwind v4 config and the shared component library out to its consumer apps, sequenced through a tracker I maintain.",
+        text: "co-lead the design to code rollout across teams: design tokens, a Tailwind v4 config and the shared component library out to its consumer apps, sequenced through a tracker I maintain.",
       },
       {
-        label: "Across the stack",
-        text: "debug and ship in the Go and Ruby services when that is where the problem is, using coding agents to move quickly in code I did not write.",
-        onResume: false,
+        label: "Backend",
+        text: "build and change APIs in the Node, Go and Ruby services behind the features I own, using coding agents to move quickly in code I did not write.",
       },
     ],
   },
@@ -118,15 +120,20 @@ export const roles: Role[] = [
       },
       {
         label: "Next.js migration",
-        text: "moved three production applications to the App Router, improving reliability and developer velocity.",
+        text: "led the move of three production applications to the App Router, improving reliability and developer velocity.",
       },
       {
         label: "Testing stack",
         text: "migrated to Vitest and Playwright, cutting CI pipeline duration by 40%.",
       },
       {
+        label: "Mentoring and hiring",
+        text: "mentored engineers and ran technical interviews.",
+      },
+      {
         label: "Accessibility",
         text: "took the UI to WCAG 2.1 AA ahead of the European Accessibility Act deadline.",
+        onResume: false,
       },
     ],
   },
@@ -152,7 +159,7 @@ export const roles: Role[] = [
   },
   {
     company: "Freelance",
-    title: "Full Stack / Frontend Engineer",
+    title: "Full Stack Engineer",
     location: "Berlin, DE",
     start: "Sep 2020",
     end: "Sep 2021",
@@ -186,12 +193,12 @@ export const roles: Role[] = [
 export const projects = [
   {
     name: "Deparly",
-    tech: "Next.js, Postgres, Vercel AI SDK, Stripe",
-    text: "Quote tool for small travel agencies (deparly.com), built, launched and run alone since Sep 2026. Its AI assistant drafts the quote from a client's email, was measured before launch and marks every guess.",
+    tech: "Next.js, Node.js, Postgres, Drizzle, Vercel AI SDK, Stripe",
+    text: "Quote tool for small travel agencies (deparly.com), built, launched and run alone since Sep 2026: data model, auth, billing, PDF rendering and an AI assistant that drafts the quote from a client's email and marks every guess.",
   },
 ];
 
 export const education = [
   { what: "Full Stack Web Development", where: "Le Wagon, Berlin", year: "2020" },
-  { what: "Master in Management", where: "EM Normandie", year: "2018" },
+  { what: "Master in Management, Programme Grande École", where: "EM Normandie", year: "2018" },
 ];

@@ -7,7 +7,7 @@ export const alt = "Tom Renard, Senior Product Engineer";
 export default function Image() {
   return ogImage({
     title: "Tom Renard",
-    line: "Senior Product Engineer in Berlin. Builds products end to end. Built Deparly on his own time.",
+    line: "Senior Fullstack Product Engineer in Berlin. Builds products end to end, AI included. Built and runs Deparly.",
     page: "About",
   });
 }

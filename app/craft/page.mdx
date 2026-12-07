@@ -1,12 +1,12 @@
 export const metadata = {
   title: "Craft",
   description:
-    "How I think about frontend: what ships to the browser, where the client/server line sits, design systems as migrations, and the web platform under React.",
+    "How I think about building web products: where the client/server line sits, design systems as migrations, the web platform under React, and where an AI model is allowed to decide.",
   alternates: { canonical: "/craft" },
   openGraph: {
     title: "Craft - Tom Renard",
     description:
-      "How I think about frontend: what ships to the browser, where the client/server line sits, design systems as migrations, and the web platform under React.",
+      "How I think about building web products: where the client/server line sits, design systems as migrations, the web platform under React, and where an AI model is allowed to decide.",
     url: "/craft",
     type: "website",
     siteName: "Tom Renard",
@@ -16,15 +16,15 @@ export const metadata = {
     card: "summary_large_image",
     title: "Craft - Tom Renard",
     description:
-      "How I think about frontend: what ships to the browser, where the client/server line sits, design systems as migrations, and the web platform under React.",
+      "How I think about building web products: where the client/server line sits, design systems as migrations, the web platform under React, and where an AI model is allowed to decide.",
   },
 };
 
-# Frontend craft
+# Craft
 
 <Lead>
-  Positions I hold about building frontends, and where each one came from. This
-  is the long version of "frontend is where I am deepest".
+  Positions I hold about building web products, and where each one came
+  from.
 </Lead>
 
 <Section title="What ships to the browser is an architecture decision">
@@ -59,11 +59,11 @@ The smaller version of the same idea: our contact page renders under nine consum
 
 <Section title="Under React, there is a web platform">
 
-This is the part I find most frontend engineers have never had to learn, and it is where scaled frontends actually break.
+This is where a product that runs on many domains actually breaks, and none of it lives in one layer.
 
 A partial list from one feature that put a form on nine domains. Cookies are scoped to a domain, so a cross-domain hop gives you a different visitor id and your funnel quietly attributes half a session to the wrong place. Consent state is stored the same way, so it does not survive the hop either, and the consent banner re-opens on top of the form the user was filling in. CORS is per origin, and nine brands means nine origins, which cannot be wildcarded once the request carries credentials. The CDN needs an explicit behaviour for the route or the request never reaches the application at all. Cache headers matter: a personalised response that lands in a shared cache is someone else's data, which is why that page answers `no-store`. And a fallback timer that fires on a slow navigation can strip the analytics linker parameter off the URL, on exactly the connections you least want to lose.
 
-None of that is React. All of it is frontend.
+None of that is React. It is the whole stack under one form.
 
 </Section>
 
@@ -76,6 +76,16 @@ Behind a feature flag, split into arms so the change can be compared against the
 Knowing whether it worked is the other half, and frontends are bad at telling you. A backend that breaks returns a 500 and someone gets paged. A frontend that breaks renders something plausible. I found a page in our funnel serving a not-found state under an HTTP 200: a soft 404, with no error reported, no retry and no alert, so nothing in the system had ever counted it as a failure.
 
 So I am suspicious of frontend telemetry by default, including my own. The browser is a hostile place to measure from, and a number I cannot reproduce is a bug in the number until proven otherwise.
+
+</Section>
+
+<Section title="In an AI feature, code does the facts">
+
+On Deparly the model drafts what a travel agency sends to paying clients, under its own name. It has to be right, or say that it is not sure, and a prompt alone cannot promise that.
+
+So the split lives in code. Code does what code can get right: dates, total nights, driving times. The model suggests the stops and how to split the nights, and code makes them add up. Names and addresses come out of an email before it reaches a model. Every guess is marked "assumed" until a person confirms it, and a check before sending compares nights with dates.
+
+Then it gets measured. Before launch, a script ran the same written requests through two models and scored every field: right, flagged as a guess, or invented. I run a scored test like it before each big change to the assistant. More on [Deparly](/deparly).
 
 </Section>
 

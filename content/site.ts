@@ -1,4 +1,4 @@
 export const SITE_URL = "https://tomrenard.site";
 
 export const SITE_DESCRIPTION =
-  "Senior product engineer in Berlin. Builds products end to end, AI features included. Built Deparly on his own time.";
+  "Senior fullstack product engineer in Berlin. Builds products end to end, from the database to the screen, AI included. Built and runs Deparly, an AI SaaS.";
