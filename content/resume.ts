@@ -80,11 +80,11 @@ export const roles: Role[] = [
     end: "now",
     blurb:
       "Two-sided marketplace for home improvement: homeowners describe a project, Aroundhome matches them with vetted local trade companies, and the partner pays for the introduction. Thousands of requests a week.",
-    tech: ["React", "TypeScript", "Astro", "Go", "Ruby", "GraphQL", "Terraform"],
+    tech: ["React", "TypeScript", "Astro", "Go", "Ruby", "Terraform"],
     bullets: [
       {
-        label: "Contact flow",
-        text: "kept customers on the brand site they arrived on for the contact step instead of redirecting them to our main domain. Shipped across frontend, backend services and CDN routing, live on nine domains. Adding another is now configuration, not a project.",
+        label: "Experiments",
+        text: "owned five workstreams end to end in my first six months, three of them A/B experiments: build, release, monitoring and the read with product and data.",
       },
       {
         label: "Feature ownership",
@@ -97,7 +97,7 @@ export const roles: Role[] = [
       },
       {
         label: "Backend",
-        text: "build and change APIs in the Go and Ruby services behind the features I own, using coding agents to move quickly in code I did not write.",
+        text: "built features in the Go and Ruby services: request creation and phone verification for a new kitchen line, follow-up emails, a way back in for unconfirmed users.",
       },
     ],
   },
