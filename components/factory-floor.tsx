@@ -43,6 +43,9 @@ const stations = LABELS.map((label, i) => {
   const [x, y] = iso(CX[i], 1, 2.2);
   return { label, left: pct(x, W), top: pct(y, H) };
 });
+// The return label hangs just under the middle of the dashed path back to the start.
+const [rx, ry] = iso(7, 3.4);
+const back = { left: pct(rx, W), top: pct(ry, H) };
 
 function Drawing({ live }: { live: boolean }) {
   const grid =
@@ -63,7 +66,7 @@ function Drawing({ live }: { live: boolean }) {
       aria-label={
         live
           ? "Drawing of the factory floor: five stations in a row, with a path back from review to the start."
-          : "Drawing of the factory floor"
+          : "The factory floor, explained on the harness page"
       }
       className={`ff${live ? " ff-live" : ""} block aspect-[1200/670] h-auto w-full`}
     >
@@ -74,7 +77,7 @@ function Drawing({ live }: { live: boolean }) {
         <>
           {box(c0 - 0.7, c0 + 0.7, 0.75, 0.85, 0.3, 1.7)}
           {faceY(0.85, c0 - 0.5, c0 - 0.15, 1.2, 1.5, "t")}
-          {faceY(0.85, c0 - 0.15 + 0.1, c0 + 0.25, 0.8, 1.1, "t")}
+          {faceY(0.85, c0 - 0.05, c0 + 0.25, 0.8, 1.1, "t")}
           {faceY(0.85, c0 + 0.1, c0 + 0.5, 0.45, 0.75, "t")}
         </>,
       )}
@@ -135,7 +138,7 @@ export function FactoryFloor({ still }: { still?: boolean }) {
     <figure className="grid-page pb-12 lg:pb-18">
       <div className="relative col-span-4 lg:col-start-5 lg:col-span-8">
         <Drawing live />
-        <ol className="mt-6 list-decimal pl-4 marker:text-mute text-sm leading-5 md:mt-0 md:list-none md:pl-0">
+        <ol role="list" className="mt-6 list-decimal pl-4 marker:text-mute text-sm leading-5 md:mt-0 md:list-none md:pl-0">
           {stations.map((s) => (
             <li
               key={s.label}
@@ -146,8 +149,11 @@ export function FactoryFloor({ still }: { still?: boolean }) {
             </li>
           ))}
         </ol>
-        <p className="mt-2 text-sm leading-5 text-mute md:absolute md:mt-0 md:left-[37.67%] md:top-[62.2%] md:-translate-x-full md:whitespace-nowrap md:bg-paper md:px-1">
-          Repeated findings fix the rule
+        <p
+          style={{ "--x": back.left, "--y": back.top } as CSSProperties}
+          className="mt-2 text-sm leading-5 text-mute md:absolute md:mt-0 md:left-(--x) md:top-(--y) md:-translate-x-full md:translate-y-3 md:whitespace-nowrap md:bg-paper md:px-1"
+        >
+          Repeated findings queue a rule fix
         </p>
       </div>
       <figcaption className="col-span-4 mt-6 text-sm text-mute lg:col-start-1 lg:row-start-1 lg:mt-0">
@@ -163,7 +169,7 @@ export async function MergedPrs() {
   return (
     <div className="grid-page pb-12 lg:pb-18">
       <p className="col-span-4 text-sm text-mute">
-        Recently merged in my public repositories, as of {formatDate(new Date())}. Deparly is private, so it is not here.
+        Recently merged in my public repositories, as of {formatDate(new Date())}. Deparly, the project the factory runs on, is private, so its pull requests are not listed.
       </p>
       <ol className="col-span-4 mt-6 divide-y divide-faint border-y border-faint lg:col-start-5 lg:col-span-8 lg:mt-0">
         {prs.map((p) => (

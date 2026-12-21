@@ -23,7 +23,10 @@ export async function getMergedPrs(limit = 8): Promise<MergedPr[]> {
       },
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.warn(`merged PRs: GitHub answered ${res.status}, the list is left out`);
+      return [];
+    }
     const { items = [] } = (await res.json()) as {
       items?: {
         title: string;
@@ -42,7 +45,8 @@ export async function getMergedPrs(limit = 8): Promise<MergedPr[]> {
       }))
       .sort((a, b) => b.mergedAt.localeCompare(a.mergedAt))
       .slice(0, limit);
-  } catch {
+  } catch (err) {
+    console.warn("merged PRs: fetch failed, the list is left out", err);
     return [];
   }
 }
