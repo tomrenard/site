@@ -6,3 +6,5 @@ node_modules
 drafts/
 tsconfig.tsbuildinfo
 .DS_Store
+
+.env*.local

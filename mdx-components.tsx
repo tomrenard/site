@@ -2,6 +2,7 @@ import type { MDXComponents } from "mdx/types";
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { Section, Marquee, Stats, Statement } from "@/components/section";
+import { FactoryFloor, MergedPrs } from "@/components/factory-floor";
 import Image from "next/image";
 import cn from "clsx";
 
@@ -117,6 +118,8 @@ export const components: Record<
   Marquee,
   Stats,
   Statement,
+  FactoryFloor,
+  MergedPrs,
   StackList,
   StackItem,
   h1: (props) => (
