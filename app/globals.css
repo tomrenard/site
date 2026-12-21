@@ -282,6 +282,21 @@ h1 .word > span {
   text-box: trim-both cap alphabetic;
 }
 
+/* Factory floor: a line drawing; the markup is the final frame (card at production). */
+@property --ff-step { syntax: "<number>"; inherits: true; initial-value: 4; }
+.ff { --ff-step: 4; }
+.ff * { fill: none; stroke: var(--color-ink); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ff .t { fill: color-mix(in oklab, var(--color-paper), #fff 50%); }
+.ff .l { fill: color-mix(in oklab, var(--color-paper), var(--color-faint) 35%); }
+.ff .r { fill: color-mix(in oklab, var(--color-paper), var(--color-faint) 75%); }
+.ff .ff-grid { stroke: var(--color-faint); }
+.ff .ff-post { stroke: var(--color-mute); }
+.ff .ff-return path:first-child { stroke-dasharray: 4 4; }
+.ff .ff-card .t { fill: var(--color-accent); }
+.ff .ff-card .l, .ff .ff-card .r { fill: color-mix(in oklab, var(--color-accent), var(--color-ink) 25%); }
+.ff-st { opacity: clamp(0.3, calc(1 + (var(--ff-step) - var(--i)) * 0.7), 1); }
+.ff-card { transform: translate(calc((var(--ff-step) - 4) * 168px), calc((var(--ff-step) - 4) * 84px)); }
+
 /* ---------- Motion. Everything below is off for prefers-reduced-motion. ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* First load: header items drop in, its line draws, title rises word by word. */
@@ -355,6 +370,14 @@ h1 .word > span {
       animation-timeline: --statement;
       animation-range: cover calc(5% + var(--i) / var(--n) * 30%) cover calc(10% + var(--i) / var(--n) * 30%);
     }
+    /* The card steps station to station as the drawing scrolls through; phones keep the still. */
+    @media (min-width: 768px) {
+      .ff-live {
+        animation: ff-step cubic-bezier(0.65, 0, 0.35, 1) both;
+        animation-timeline: view();
+        animation-range: entry 50% cover 55%; /* ends just above the middle, so the reader sees the last station */
+      }
+    }
     /* Letters of the footer name rise one after another as it scrolls in. */
     .wordmark {
       view-timeline-name: --wordmark;
@@ -419,4 +442,11 @@ h1 .word > span {
 }
 @keyframes fill {
   from { color: #86837d; } /* 3.03:1, the AA minimum for large text */
+}
+@keyframes ff-step {
+  0%, 12%   { --ff-step: 0; }
+  22%, 34%  { --ff-step: 1; }
+  44%, 56%  { --ff-step: 2; }
+  66%, 78%  { --ff-step: 3; }
+  88%, 100% { --ff-step: 4; }
 }
