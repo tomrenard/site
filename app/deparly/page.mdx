@@ -56,12 +56,12 @@ Then came the product, and the business around it: the name, the terms, the pric
 
 An agency sends what the assistant writes to paying clients. So it has to be right, or say that it is not sure.
 
-- **Tested.** Before launch, a script ran 15 written requests through two models, five times each, and scored every field. The larger model got 97% right, the smaller one 93%. The smaller one is live, because the larger was too slow.
-- **Code does the facts.** Dates, nights and driving times come from code. The model suggests the stops.
+- **Tested.** Before launch, a script ran 15 written requests through two models, five times each, and scored every field. The larger model got 97% right, the smaller one 93%. I launched with the smaller one, because the larger was too slow.
+- **Code does the facts.** Dates, total nights and driving times come from code. The model suggests the stops and the nights at each, and code makes them add up.
 - **Guesses are marked.** Each one says "assumed" until someone confirms it.
 - **Hotel texts come from the hotel's own page.** Early on, a hotel with no website got a text that put it in the wrong region.
 - **Private.** Client contact details come out of a supplier email before it reaches a model.
-- **Cheap.** In the test, a full draft cost less than one cent.
+- **Cheap.** In a later test on 20 made-up requests, a full draft cost less than one cent.
 
 </Section>
 
@@ -77,7 +77,7 @@ I changed the order of the questions and what the prompt asks, and it was back a
 
 One Next.js app on Vercel, in the Frankfurt region.
 
-- **Data.** Postgres on Neon through Drizzle. Agency data carries the agency it belongs to, and the server checks it before each read or write. Quotes are versioned.
+- **Data.** Postgres on Neon through Drizzle. Agency data carries the agency it belongs to, and the server finds the signed-in user's agency before it reads or writes. Quotes are versioned.
 - **Accounts and billing.** Better Auth with two-factor and team invitations. Stripe webhooks for subscriptions. An agency whose trial ends without a subscription goes read-only and can still export its data.
 - **Documents.** Headless Chromium renders the PDF, cached by a hash of its content.
 - **Daily jobs.** Reminders, trial emails, the deletions the privacy terms promise, a backup, and a test that each AI model still answers.
