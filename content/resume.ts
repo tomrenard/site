@@ -119,7 +119,7 @@ export const roles: Role[] = [
       },
       {
         label: "Next.js migration",
-        text: "led the move of three production applications to the App Router, improving reliability and developer velocity.",
+        text: "led the move of three production applications to the App Router.",
       },
       {
         label: "Hiring and testing",
@@ -163,6 +163,7 @@ export const roles: Role[] = [
     bullets: [
       {
         text: "Delivered production Next.js applications with optimised SEO and caching for e-commerce clients.",
+        onResume: false,
       },
       {
         text: "Implemented CMS integrations and performant UI architectures, resulting in 90+ PageSpeed scores.",
@@ -189,9 +190,16 @@ export const projects = [
   {
     name: "Deparly",
     tech: "Next.js, Node.js, Postgres, Drizzle, Vercel AI SDK, Stripe",
-    text: "Quote tool for small travel agencies (deparly.com), built, launched and run alone since Sep 2026: data model, auth, billing, PDFs and an AI assistant that drafts the quote from a client's email. A scored test measured what broke when the model changed under the same name; fixed the same day.",
+    text: "Quote tool for small travel agencies (deparly.com), built and run alone since Sep 2026: data model, auth, billing, and an AI assistant that drafts quotes from client emails, with scored tests.",
+  },
+  {
+    name: "The factory",
+    tech: "Python, Docker",
+    text: "A small server that runs coding agents on my side projects, tests their work in closed containers and merges only when I approve. New since December 2026.",
   },
 ];
+
+export const languages = "French (native), English (full professional)";
 
 export const education = [
   { what: "Full Stack Web Development", where: "Le Wagon, Berlin", year: "2020" },
