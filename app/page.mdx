@@ -1,6 +1,6 @@
 export const metadata = {
   description:
-    "Senior fullstack product engineer in Berlin. Builds products end to end, from the database to the screen, AI included. Built and runs Deparly, an AI SaaS.",
+    "Senior fullstack product engineer in Berlin. Builds products end to end, from the database to the screen, LLM features included. Built and runs Deparly, an AI SaaS.",
   alternates: { canonical: "/" },
 };
 
@@ -8,53 +8,37 @@ export const metadata = {
 
 <Lead>
   I build products end to end, from the database to the screen, and own what
-  happens after they ship. At work that is Aroundhome. On my own time I built
-  Deparly, an AI quote tool for travel agencies, and I run it&nbsp;alone.
+  happens after they ship. At work that is Aroundhome. On my own time it is AI:
+  I built Deparly, an AI quote tool for travel agencies, and I run it&nbsp;alone.
 </Lead>
 
 <Section>
 
-Six years in, mostly TypeScript, mostly Berlin. I came to code from the business side: a Master in Management at EM Normandie (Programme Grande École), then the web conversion funnels at N26, then Le Wagon to build them myself. That is probably why I care more about whether a feature moved anything than about how it was built.
+Six years in, mostly TypeScript, mostly Berlin. I came to code from the business side: a Master in Management at EM Normandie, the web conversion funnels at N26, then Le Wagon to build them myself. So I care most about whether a feature moved anything.
 
 </Section>
 
 <Section title="Now">
 
-I work at [Aroundhome](https://www.aroundhome.de), a marketplace for home improvement. Homeowners describe a project, we match them with vetted local trade companies, and the partner pays for the introduction. Thousands of requests a week.
-
-I take features from the first conversation to the number they move: shaping the requirement with product and design, building it wherever it needs to be built, then owning the rollout and the read on whether it worked. In my first six months that meant A/B experiments, a kitchen launch and cross-domain login for our brand sites, each built, released, watched in production and read with product and data.
-
-I would rather give an honest read that says not yet than a win that does not hold up.
+I work at [Aroundhome](https://www.aroundhome.de), a marketplace that matches homeowners with vetted local trade companies. I take features from the first conversation to the number they move, across React, the Go and Ruby services behind it, and the infrastructure when the problem lives there. In my first six months that meant A/B experiments, a kitchen launch and cross-domain login for our brand sites.
 
 </Section>
 
 <Section title="Deparly">
 
-It started with a travel agency owner showing me her evenings in Word, with a spreadsheet on the side for the margin. With Deparly, an agency pastes a client's email and gets a drafted quote. The client gets a link and a PDF, and after the yes, a travel pack on their phone.
+A travel agency owner showed me her evenings in Word, with a spreadsheet on the side for the margin. With Deparly, an agency pastes a client's email and gets a drafted quote. The client gets a link, a PDF, and after the yes, a travel pack on their phone.
 
-I did all of it alone, from the first questionnaire to the prices. It is live at [deparly.com](https://deparly.com), and her agency uses it for its quotes. [How I built it](/deparly).
-
-</Section>
-
-<Section title="What I am good at">
-
-I work across the stack, and the decisions I care about are the ones with system-wide consequences: where the client and server line sits, what the data model makes easy or hard later, how a design system actually gets adopted rather than just designed, and how you turn a risky change on without paging anyone.
-
-Under React there is a web platform, and that is where products on many domains break. Cookie domains, consent surviving a redirect, CORS per origin, CDN cache behaviour. I have shipped a form onto nine brand domains and hit all of it.
-
-On the backend I build in the Go and Ruby services, and in the infrastructure when the problem lives there. The longer version, with where each position came from, is on [craft](/craft).
+It is live at [deparly.com](https://deparly.com), and her agency uses it for its quotes. [How I built it](/deparly).
 
 </Section>
 
 <Section title="How I work with AI">
 
-I use coding agents all day. They make the first draft cheap, so the hard part becomes deciding what should ship. That is where I spend my time: state boundaries, edge cases, and whether the thing does what the ticket asked for.
+Coding agents make the first draft cheap, so my time goes into deciding what should ship. I call the process around them the factory: small steps, checks with proof, and a review by an agent that did not write the code.
 
-On Deparly that grew into a process I call the factory. Every step is one small pull request that has to prove its checks, and a reviewer that did not write the code reads it first. When a mistake keeps coming back, it goes on a list to fix the rule that let it through, not only the code.
+Part of it now runs on a [small server](/harness#the-factory-server), where work merges only when I tap yes on my phone.
 
 <FactoryFloor still />
-
-Inside the products the rule is the same: code does the facts, the model does judgement. More on [harness](/harness).
 
 </Section>
 
@@ -68,8 +52,7 @@ Inside the products the rule is the same: code does the facts, the model does ju
     **Frontend:** React, TypeScript, Next.js (App Router, RSC), Astro, Tailwind
   </StackItem>
   <StackItem>
-    **AI:** Vercel AI SDK and AI Gateway, Mistral, model tests before
-    launch, Claude Code
+    **AI:** LLM evals, Vercel AI SDK and AI Gateway, Mistral, MCP, Claude Code
   </StackItem>
   <StackItem>
     **Infra and tooling:** Terraform, CloudFront, Docker, GitHub Actions,

@@ -38,7 +38,7 @@ export const profile = {
 };
 
 export const summary =
-  "Senior fullstack product engineer with 6+ years building customer facing web products in TypeScript. I own features end to end, from the requirement with product and design to React, the Go and Ruby services behind it, and the read on the result. On my own time I built and run Deparly, an AI SaaS for travel agencies.";
+  "Senior fullstack product engineer with 6+ years building customer facing web products in TypeScript. I own features end to end, from the requirement with product and design to React, the Go and Ruby services behind it, and the read on the result. On my own time I built and run Deparly, an LLM product for travel agencies, checked by scored tests.";
 
 export const skills: SkillGroup[] = [
   {
@@ -56,17 +56,17 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    name: "Platform and AI",
+    name: "AI and platform",
     items: [
+      "LLM evals",
       "Vercel AI SDK",
+      "MCP",
+      "Claude Code",
       "Terraform",
       "CloudFront",
       "Docker",
       "GitHub Actions",
       "Datadog",
-      "Playwright",
-      "Vitest",
-      "Claude Code",
     ],
   },
 ];
@@ -189,7 +189,7 @@ export const projects = [
   {
     name: "Deparly",
     tech: "Next.js, Node.js, Postgres, Drizzle, Vercel AI SDK, Stripe",
-    text: "Quote tool for small travel agencies (deparly.com), built, launched and run alone since Sep 2026: data model, auth, billing, PDF rendering and an AI assistant that drafts the quote from a client's email and marks every guess.",
+    text: "Quote tool for small travel agencies (deparly.com), built, launched and run alone since Sep 2026: data model, auth, billing, PDFs and an AI assistant that drafts the quote from a client's email. A scored test measured what a silent model change broke; fixed the same day.",
   },
 ];
 

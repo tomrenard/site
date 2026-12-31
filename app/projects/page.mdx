@@ -27,23 +27,25 @@ export const metadata = {
   prove its own claims before I trust it.
 </Lead>
 
-<Section>
-
-Deparly comes first: it is live, it is a business, and it is the biggest thing I have built. EuroLens is public and linked. Repères 2027 and llm-vps are private for now, and I am happy to walk through either.
-
-</Section>
-
 <Section title="Featured">
 
 ### Deparly
 
 <TechTags>Next.js • TypeScript • Postgres (Neon) • Vercel AI SDK • Mistral • Stripe</TechTags>
 
-A quote tool for small travel agencies that I built, launched and run alone. The agency pastes a client's email and gets a drafted quote: route, hotels, photos, texts. The client gets a link and a PDF, then a travel pack on their phone once they say yes.
-
-The AI marks every guess and never writes about a hotel from its name alone. Live, with a first agency using it for its quotes.
+A quote tool for small travel agencies. A client's email becomes a drafted quote, with every guess marked. Live, with a first agency using it.
 
 [The full story](/deparly) · [deparly.com](https://deparly.com)
+
+---
+
+### The factory
+
+<TechTags>Python • Docker • GitHub App • Claude Code</TechTags>
+
+A small server that runs coding agents on my side projects, tests their work in closed containers and asks me before it merges. New since December 2026, private, and I am its only user.
+
+[How it works](/harness#the-factory-server)
 
 ---
 
@@ -51,9 +53,7 @@ The AI marks every guess and never writes about a hotel from its name alone. Liv
 
 <TechTags>Next.js • TypeScript • Supabase • public EU data only</TechTags>
 
-Track what the European Parliament is voting on, in plain English, and see how your own MEPs voted. Roll-call results for all 720 members, filterable by country and political group.
-
-It started with a language model writing the explanations. I took it out. Explanations are now composed from the official record through a fixed glossary, which means they are instant, reproducible, and cannot invent a fact that is not in the data. On a tool whose whole claim is being non partisan, a model that occasionally makes something up is not a feature. No API keys, no per request cost.
+What the European Parliament votes on, in plain English, and how your own MEPs voted. The explanations come from the official record through a fixed glossary, so they cannot invent a fact.
 
 [EuroLens on GitHub](https://github.com/tomrenard/eurolens) · [Live site](https://eurolens.vercel.app)
 
@@ -63,9 +63,7 @@ It started with a language model writing the explanations. I took it out. Explan
 
 <TechTags>Astro • TypeScript • no client dependencies</TechTags>
 
-A voting advice app for the 2027 French presidential election. In this category credibility is the product, so the build enforces it. Every candidate position needs a dated source, every candidate answers the identical set of statements, and the build fails if either is untrue. Ties are broken by a session seed and shown as ties. There is no server, so answers never leave the browser.
-
-Each rule answers a failure of Elyze, the app that did this in 2022. It broke ties by internal candidate id, so the same candidate always won. It covered a fraction of the declared candidates. And it reserved the right to resell user answers, until [the CNIL announced it would check](https://www.journaldugeek.com/2022/01/19/elyze-le-tinder-politique-dans-le-viseur-de-la-cnil/) and it stopped collecting data. Ships around 10 KB of JavaScript.
+A voting advice app for the 2027 French presidential election. Every position needs a dated source and every candidate answers the same statements, or the build fails. Answers never leave the browser. Private for now.
 
 ---
 
@@ -73,9 +71,7 @@ Each rule answers a failure of Elyze, the app that did this in 2022. It broke ti
 
 <TechTags>Terraform • Docker Compose • llama.cpp • Caddy</TechTags>
 
-A self hosted, OpenAI compatible LLM endpoint on a rented box, defined as code. Point any OpenAI SDK at it and it works.
-
-The README opens with a cost table, and further down it concedes the thing a README like this usually leaves out: for small, bursty workloads a hosted API running the same open weight models is cheaper and much faster. Self hosting wins on fixed cost, data locality and no rate limits. Pick it for those reasons, not price.
+A self hosted, OpenAI compatible LLM endpoint on a rented box, defined as code. Its README says when not to use it: for small, bursty workloads a hosted API is cheaper and faster. Private for now.
 
 <ButtonGroup>
   <Button href="https://github.com/tomrenard">All my repositories</Button>
