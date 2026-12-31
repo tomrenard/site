@@ -402,13 +402,20 @@ h1 .word > span {
     /* Page change: old page wipes up and away over an accent panel, new page wipes in over it. */
     ::view-transition-group(crossfade) {
       background: var(--color-accent);
-      animation-duration: 1s;
+      /* Hold the old page in place while it wipes, then jump to the new one. */
+      animation-duration: 0.5s;
+      animation-timing-function: steps(1, end);
+    }
+    /* The snapshots are transparent: without a background the panel shows through the page. */
+    ::view-transition-old(crossfade),
+    ::view-transition-new(crossfade) {
+      background: var(--color-paper);
     }
     ::view-transition-old(crossfade) {
       animation: wipe-out 0.5s cubic-bezier(0.7, 0, 0.3, 1) both;
     }
     ::view-transition-new(crossfade) {
-      animation: wipe-in 0.5s cubic-bezier(0.7, 0, 0.3, 1) 0.45s both;
+      animation: wipe-in 0.5s cubic-bezier(0.7, 0, 0.3, 1) 0.5s both;
     }
   }
 }
@@ -434,11 +441,17 @@ h1 .word > span {
 @keyframes marquee {
   to { transform: translateX(-60%); }
 }
+/* Both ends are needed: clip-path cannot animate to or from none.
+   The wipe covers the visible screen, not the whole page, or it is too fast to see on a long page.
+   --vt-from and --vt-to: scroll position of the old and new page (components/smooth-scroll.tsx).
+   visibility hides each page while the group is at the other page's position. */
 @keyframes wipe-out {
-  to { clip-path: inset(0 0 100% 0); }
+  from { clip-path: inset(0 0 calc(100% - var(--vt-from, 0px) - 100vh) 0); }
+  to { clip-path: inset(0 0 calc(100% - var(--vt-from, 0px)) 0); visibility: hidden; }
 }
 @keyframes wipe-in {
-  from { clip-path: inset(100% 0 0 0); }
+  from { clip-path: inset(calc(var(--vt-to, 0px) + 100vh) 0 0 0); visibility: hidden; }
+  to { clip-path: inset(var(--vt-to, 0px) 0 0 0); }
 }
 @keyframes fill {
   from { color: #86837d; } /* 3.03:1, the AA minimum for large text */
