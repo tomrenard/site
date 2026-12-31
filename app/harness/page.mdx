@@ -57,7 +57,7 @@ Longer work starts with its checks written down, and ends with a table: requirem
 
 For a whole product, the same rules become a process I call the factory. [Deparly](/deparly) has been built with it since December.
 
-A task is cut into small steps, each with checks that a test, a browser or production can prove. When a mistake keeps coming back, I fix the rule that let it through, not only the code.
+A task is cut into small steps, each with checks that a test, a browser or production can prove.
 
 </Section>
 
@@ -75,6 +75,14 @@ Since late December part of the factory runs on a server of its own.
 - I get a message with what changed and what was checked. Nothing from the server merges until I tap yes.
 
 It is new, I am its only user, and much of my work still runs from my laptop.
+
+</Section>
+
+<Section title="What keeps it going">
+
+- **It learns from its mistakes.** Each review finding joins a family. When a family keeps coming back, I fix the rule that let it through: a test, a lint rule or an instruction.
+- **The server is code.** The machine, its firewall, the access rules and the backups are in OpenTofu. I have rebuilt it from that code on a throwaway copy, and restored a backup.
+- **A weekly scan.** From January, an agent looks for business ideas each Monday and brings me three at most. I pick, or I say no.
 
 </Section>
 
