@@ -194,7 +194,7 @@ export const projects = [
   },
   {
     name: "The factory",
-    tech: "Python, Docker",
+    tech: "Docker, GitHub App, Claude Code",
     text: "A small server that runs coding agents on my side projects, tests their work in closed containers and merges only when I approve. New since December 2026.",
   },
 ];
