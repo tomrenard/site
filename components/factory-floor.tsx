@@ -169,7 +169,7 @@ export async function MergedPrs() {
   return (
     <div className="grid-page pb-12 lg:pb-18">
       <p className="col-span-4 text-sm text-mute">
-        Recently merged in my public repositories, as of {formatDate(new Date())}. Deparly, the project the factory runs on, is private, so its pull requests are not listed.
+        Recently merged in my public repositories, as of {formatDate(new Date())}. Deparly and the factory itself are private, so their pull requests are not listed.
       </p>
       <ol className="col-span-4 mt-6 divide-y divide-faint border-y border-faint lg:col-start-5 lg:col-span-8 lg:mt-0">
         {prs.map((p) => (

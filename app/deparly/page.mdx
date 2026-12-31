@@ -29,11 +29,11 @@ export const metadata = {
 
 <Section>
 
-It started with a travel agency owner showing me her evenings in Word, with a spreadsheet on the side for the margin. A tailor-made quote took her about ten hours, and a change from the client often meant starting again.
+A tailor-made quote took one agency owner about ten hours, in Word, with a spreadsheet for the margin.
 
-With Deparly, an agency pastes the client's email or its call notes and gets a drafted quote: the stops, a hotel for each with its photos, and the texts. It changes the trip in plain words ("one more night in Palermo"), checks the margin, and sends a link and a PDF in its own colours. When the client says yes, the quote turns into a travel pack they keep on their phone, offline too.
+With Deparly, the agency pastes the client's email and gets a drafted quote: the stops, a hotel for each, photos and texts. It changes the trip in plain words, checks the margin, and sends a link and a PDF. After the yes, the quote becomes a travel pack on the client's phone, offline too.
 
-It is live at [deparly.com](https://deparly.com) with a self-serve trial, and her agency uses it for its quotes. Have a look at [a sample quote](https://deparly.com/d/sample-quote) and [the travel pack](https://deparly.com/d/sample) it becomes. The code is private, but I am happy to walk through it.
+It is live at [deparly.com](https://deparly.com), and the owner's agency uses it for its quotes. See [a sample quote](https://deparly.com/d/sample-quote) and [the travel pack](https://deparly.com/d/sample) it becomes. The code is private, but I am happy to walk through it.
 
 <Stats
   items={[
@@ -46,51 +46,49 @@ It is live at [deparly.com](https://deparly.com) with a self-serve trial, and he
 
 <Section title="What I did">
 
-All of it, alone. Before writing any code, I had her fill in a 48 question questionnaire and took three of her real quotes apart, block by block. My rule was to build only if the agency made at least six tailor-made quotes a month. It made 10 to 15.
+All of it, alone. Before writing any code, I had the owner fill in a 48 question questionnaire and took three of her real quotes apart. I would build only if the agency made at least six tailor-made quotes a month. It made 10 to 15.
 
-Then the product: three layouts that follow the shape of the trip, an editor with a live preview, the travel pack, French and English, any currency. Then the business: I registered as a sole trader, checked the trademark registers before picking the name, wrote the terms, set the prices and set up Stripe billing.
-
-Error tracking, uptime checks and a nightly backup run in the background. Support is me, and I answer every message.
+Then came the product, and the business around it: the name, the terms, the prices, Stripe billing and support.
 
 </Section>
 
 <Section title="AI an agency can trust">
 
-An agency sends what the assistant writes to paying clients, under its own name. So the assistant has to be right, or say that it is not sure. A few rules make that hold.
+An agency sends what the assistant writes to paying clients. So it has to be right, or say that it is not sure.
 
-- Before it shipped, a script ran 15 written requests through two models, five times each, and scored every field: right, flagged as a guess, or invented. The larger model got 97% of 560 fields right, the smaller one 93%. I run a scored test like it before each big change to the assistant.
-- Code does what code can get right: dates, total nights, driving times. The model suggests the stops and how to split the nights, and code makes them add up. A drive over about 350 km, or across water, becomes "flight, train or boat to plan".
-- Early on, a hotel with no website got a description that put it in the wrong region. Since then, a hotel text comes only from the hotel's own page.
-- Every guess is marked "assumed" until someone confirms it. Before sending, a check compares nights with dates, the car with the stay, and flags a flight with no transfer.
-- Client contact details come out of a supplier email before it reaches a model, and the model provider keeps nothing.
-- In the test, a full draft took under a minute and cost less than one cent. A monthly budget caps the rest.
+- **Tested.** Before launch, a script ran 15 written requests through two models, five times each, and scored every field. The larger model got 97% right, the smaller one 93%. I launched with the smaller one, because the larger was too slow.
+- **Code does the facts.** Dates, total nights and driving times come from code. The model suggests the stops and the nights at each, and code makes them add up.
+- **Guesses are marked.** Each one says "assumed" until someone confirms it.
+- **Hotel texts come from the hotel's own page.** Early on, a hotel with no website got a text that put it in the wrong region.
+- **Private.** Client contact details come out of a supplier email before it reaches a model.
+- **Cheap.** In a later test on 20 made-up requests, a full draft cost less than one cent.
+
+</Section>
+
+<Section title="The day the model changed">
+
+On 7 December I found that the model behind the assistant had changed under the same name. My prompt was the same. My test, made-up supplier emails with 88 prices, had gone from 86 right to 10.
+
+I changed the order of the questions and what the prompt asks, and it was back at 86 the same day. It is not perfect: one run scored 52, because a long email still comes back without its prices now and then. My runbook now says: when the provider names a new model, run these tests before anything else.
 
 </Section>
 
 <Section title="Architecture">
 
-One Next.js app on Vercel, in the Paris region. Server actions do the app's work, and a few routes handle the PDF, the Stripe webhook and the jobs.
+One Next.js app on Vercel, in the Frankfurt region.
 
-- **Data.** Postgres on Neon through Drizzle. Agency data carries the agency it belongs to, a rule since the first migration, and the server finds the signed-in user's agency before it reads or writes. Quotes are versioned, and changes to a trip can be undone.
-- **Accounts and billing.** Better Auth, with two-factor and team invitations. A Stripe webhook records where each subscription stands. An agency whose trial ends without one goes read-only, and can still read and export its data.
-- **Documents.** A serverless function renders the PDF with headless Chromium, cached by a hash of its content.
-- **Daily jobs.** Reminders before a quote expires, the trial emails, and the deletions the privacy terms promise, such as usage events after 13 months. A database backup runs every night, and a smoke test checks that each AI model still answers.
+- **Data.** Postgres on Neon through Drizzle. Agency data carries the agency it belongs to, and the server finds the signed-in user's agency before it reads or writes. Quotes are versioned.
+- **Accounts and billing.** Better Auth with two-factor and team invitations. Stripe webhooks for subscriptions. An agency whose trial ends without a subscription goes read-only and can still export its data.
+- **Documents.** Headless Chromium renders the PDF, cached by a hash of its content.
+- **Daily jobs.** Reminders, trial emails, the deletions the privacy terms promise, a backup, and a test that each AI model still answers.
 
 </Section>
 
 <Section title="How I build it">
 
-With coding agents, and since December through a process I call the factory. Each step is one small pull request that has to prove its checks. A reviewer that did not write the code reads it first, and production gets the same checks after the merge. When a mistake keeps coming back, it goes on a list to fix the rule that let it through, not only the code.
+With coding agents, and since December through a process I call [the factory](/harness#the-factory).
 
-The details are on [harness](/harness#the-factory).
-
-</Section>
-
-<Section title="Stack">
-
-<TechTags>Next.js 16 • TypeScript • Postgres (Neon) • Drizzle • Better Auth • Vercel AI SDK and AI Gateway • Mistral • Stripe • headless Chromium for the PDF • Playwright • Vitest</TechTags>
-
-It runs on the domains, one Vercel seat and a few euros of model calls a month. Everything else is on a free tier. A paid font licence and a hosted map service would have broken that, so I designed them out.
+<TechTags>Next.js 16 • TypeScript • Postgres (Neon) • Drizzle • Better Auth • Vercel AI SDK and AI Gateway • Mistral • Stripe • Playwright • Vitest</TechTags>
 
 <ButtonGroup>
   <Button href="https://deparly.com">deparly.com</Button>
