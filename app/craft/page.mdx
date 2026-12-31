@@ -29,7 +29,7 @@ export const metadata = {
 
 <Section title="What ships to the browser is an architecture decision">
 
-Performance is mostly decided when you choose what runs on the client at all. [Repères 2027](/projects) ships around 10 KB of JavaScript for a full questionnaire, because the whole site has one interactive island.
+Performance is mostly decided when you choose what runs on the client at all. A voting advice app I built ships around 10 KB of JavaScript for a full questionnaire, because the whole site has one interactive island.
 
 In review I look for state that could have stayed on the server, data fetched in the browser that the server already had, and effects doing work that belongs in a loader.
 
