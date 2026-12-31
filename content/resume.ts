@@ -190,7 +190,7 @@ export const projects = [
   {
     name: "Deparly",
     tech: "Next.js, Node.js, Postgres, Drizzle, Vercel AI SDK, Stripe",
-    text: "Quote tool for small travel agencies (deparly.com), built and run alone since Sep 2026: data model, auth, billing, and an AI assistant that drafts quotes from client emails, with scored tests.",
+    text: "Quote tool for travel agencies (deparly.com), built and run alone since Sep 2026: data model, auth, billing, and an AI assistant that drafts quotes from client emails, with scored tests.",
   },
   {
     name: "The factory",
