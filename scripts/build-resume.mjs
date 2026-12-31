@@ -22,6 +22,7 @@ import {
   roles,
   projects,
   education,
+  languages,
 } from "../content/resume.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -172,7 +173,7 @@ ${roles
   )
   .join("\n")}
 
-<h2>Side project</h2>
+<h2>Side projects</h2>
 ${projects
   .map(
     (p) =>
@@ -182,7 +183,7 @@ ${projects
   )
   .join("\n")}
 
-<h2>Education</h2>
+<h2>Education and languages</h2>
 ${education
   .map(
     (e) =>
@@ -191,6 +192,7 @@ ${education
       )}</span><span class="when">${esc(e.year)}</span></div>`
   )
   .join("\n")}
+<div>Languages: ${esc(languages)}</div>
 
 </body>
 </html>`;
